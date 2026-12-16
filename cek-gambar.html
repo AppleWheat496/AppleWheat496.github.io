@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cek Ukuran &amp; Resolusi Gambar (Lokal)</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 p-6 flex items-center justify-center">
+  <div class="max-w-lg w-full bg-white rounded-2xl border border-slate-200 p-6 shadow-sm space-y-5">
+    <div>
+      <h1 class="text-lg font-bold text-slate-900">Cek Gambar Sebelum Upload ke GitHub</h1>
+      <p class="text-xs text-slate-500 mt-1">
+        Buka file ini di browser laptopmu untuk mengecek apakah ukuran file (&gt; 2 MB) dan resolusi (&gt; 2000 px) terlalu berat untuk website.
+      </p>
+    </div>
+
+    <label for="imgInput" class="block cursor-pointer border-2 border-dashed border-slate-300 hover:border-slate-500 rounded-xl p-6 text-center transition">
+      <span class="text-sm font-semibold text-slate-700 block">Klik untuk pilih gambar (PNG / JPG / WebP)</span>
+      <span class="text-xs text-slate-400 mt-1 block">Bisa pilih beberapa gambar sekaligus</span>
+      <input id="imgInput" type="file" accept="image/png, image/jpeg, image/webp" multiple class="hidden" />
+    </label>
+
+    <div id="results" class="space-y-3"></div>
+  </div>
+
+  <script>
+    const MAX_MB = 2.0;
+    const MAX_PX = 2000;
+    const results = document.getElementById('results');
+
+    document.getElementById('imgInput').addEventListener('change', (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      results.innerHTML = '';
+
+      files.forEach((file) => {
+        const sizeMB = file.size / (1024 * 1024);
+        const sizeText = sizeMB >= 1 ? `${sizeMB.toFixed(2)} MB` : `${(file.size / 1024).toFixed(0)} KB`;
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          const img = new Image();
+          img.onload = () => {
+            const w = img.naturalWidth;
+            const h = img.naturalHeight;
+            const warns = [];
+            if (sizeMB > MAX_MB) warns.push(`Ukuran ${sizeText} melebihi batas ideal ${MAX_MB} MB.`);
+            if (w > MAX_PX || h > MAX_PX) warns.push(`Resolusi ${w} × ${h} px terlalu tinggi (maks. ideal ${MAX_PX} px).`);
+
+            const card = document.createElement('div');
+            card.className = warns.length
+              ? 'p-3.5 rounded-xl border border-amber-200 bg-amber-50 text-amber-900 text-xs space-y-1'
+              : 'p-3.5 rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 text-xs space-y-1';
+
+            card.innerHTML = `
+              <p class="font-bold">${warns.length ? '⚠️ Perlu Optimasi' : '✅ Ideal untuk Web'} — ${file.name}</p>
+              <p>Ukuran: <strong>${sizeText}</strong> • Resolusi: <strong>${w} × ${h} px</strong></p>
+              ${warns.length ? `<ul class="list-disc pl-4">${warns.map((x) => `<li>${x}</li>`).join('')}</ul>` : '<p>Siap dipindahkan ke folder <code>images/</code> dan di-push ke GitHub.</p>'}
+            `;
+            results.appendChild(card);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    });
+  </script>
+</body>
+</html>
