@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>@YourPenName — Commission, Merch &amp; Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    #wallpaperLayer {
+      background-size: cover;
+      background-position: center;
+      background-attachment: fixed;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-800 dark:bg-zinc-950 dark:text-zinc-100 transition-colors duration-200 antialiased relative">
+
+  <!-- Wallpaper Layer (aktif otomatis jika WALLPAPER_URL diisi) -->
+  <div id="wallpaperLayer" class="fixed inset-0 -z-20 hidden"></div>
+  <div id="wallpaperOverlay" class="fixed inset-0 -z-10 hidden bg-slate-50/75 dark:bg-zinc-950/75 backdrop-blur-[2px]"></div>
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 backdrop-blur-md bg-slate-50/85 dark:bg-zinc-950/85 border-b border-slate-200/80 dark:border-zinc-800">
+    <div class="max-w-3xl mx-auto px-4 py-3 flex items-center justify-between gap-2">
+      <button id="backToCoverBrand" type="button" class="font-semibold text-sm tracking-tight text-slate-900 dark:text-white flex items-center gap-2 hover:opacity-80 transition">
+        <span id="headerStatusDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+        <span id="headerHandle">@YourPenName</span>
+      </button>
+
+      <nav class="hidden md:flex items-center gap-1 text-xs font-medium text-slate-600 dark:text-zinc-400">
+        <button type="button" data-nav="cover" class="top-nav-btn px-2.5 py-1.5 rounded-lg hover:bg-slate-200/60 dark:hover:bg-zinc-800 transition">Cover</button>
+        <button type="button" data-nav="catalog" class="top-nav-btn px-2.5 py-1.5 rounded-lg hover:bg-slate-200/60 dark:hover:bg-zinc-800 transition">Catalog</button>
+        <button type="button" data-nav="tracker" class="top-nav-btn px-2.5 py-1.5 rounded-lg hover:bg-slate-200/60 dark:hover:bg-zinc-800 transition">Tracker</button>
+        <button type="button" data-nav="portfolio" class="top-nav-btn px-2.5 py-1.5 rounded-lg hover:bg-slate-200/60 dark:hover:bg-zinc-800 transition">Portfolio</button>
+        <button type="button" data-nav="merch" class="top-nav-btn px-2.5 py-1.5 rounded-lg hover:bg-slate-200/60 dark:hover:bg-zinc-800 transition">CF Merch</button>
+        <button type="button" data-nav="waitlist" class="top-nav-btn px-2.5 py-1.5 rounded-lg hover:bg-slate-200/60 dark:hover:bg-zinc-800 transition">Waitlist</button>
+      </nav>
+
+      <button id="themeToggle" type="button" aria-label="Toggle theme" class="p-2 rounded-lg border border-slate-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 hover:bg-slate-100 dark:hover:bg-zinc-800 transition">
+        <i data-lucide="moon" class="w-4 h-4 dark:hidden"></i>
+        <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+      </button>
+    </div>
+  </header>
+
+  <main id="top" class="max-w-3xl mx-auto px-4 py-8 space-y-6">
+
+    <!-- Back to Cover Bar -->
+    <div id="subpageBackBar" class="hidden flex items-center justify-between gap-2">
+      <button id="backToCoverBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/90 dark:bg-zinc-900/90 border border-slate-200 dark:border-zinc-800 text-xs font-semibold text-slate-700 dark:text-zinc-200 hover:bg-slate-100 dark:hover:bg-zinc-800 transition shadow-xs">
+        <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+        <span>Kembali ke Cover</span>
+      </button>
+      <button id="showAllSectionsBtn" type="button" class="text-xs font-medium text-slate-500 dark:text-zinc-400 hover:text-slate-900 dark:hover:text-white underline underline-offset-2">
+        Tampilkan Semua Halaman
+      </button>
+    </div>
+
+    <!-- COVER PAGE -->
+    <section id="cover" class="page-section rounded-2xl bg-white/95 dark:bg-zinc-900/95 backdrop-blur-sm border border-slate-200/90 dark:border-zinc-800 p-6 sm:p-8 shadow-sm text-center">
+      <div class="flex flex-col items-center">
+        <img id="profileAvatarImg" src="images/avatar.jpg" alt="Artist Avatar" class="w-24 h-24 rounded-full object-cover border-2 border-slate-200 dark:border-zinc-700 shadow-sm mb-4" />
+
+        <div id="statusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60 mb-3">
+          <span id="statusBadgeDot" class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span id="statusBadgeText">Commissions OPEN</span>
+        </div>
+
+        <h1 id="profileDisplayName" class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 dark:text-white">Your Pen Name</h1>
+        <p id="profileTagline" class="text-sm text-slate-500 dark:text-zinc-400 mt-1">Digital Illustrator • Anime &amp; OC Art • Event Merch</p>
+        <p id="profileBio" class="text-sm text-slate-600 dark:text-zinc-300 max-w-lg mt-3 leading-relaxed"></p>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 mt-6 w-full max-w-lg">
+          <button type="button" data-nav="catalog" class="cover-nav-btn flex items-center justify-between px-4 py-3 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-zinc-900 text-sm font-semibold hover:opacity-90 transition shadow-sm">
+            <span class="flex items-center gap-2"><i data-lucide="palette" class="w-4 h-4"></i><span>Katalog Commission</span></span>
+            <i data-lucide="chevron-right" class="w-4 h-4 opacity-70"></i>
+          </button>
+          <button type="button" data-nav="portfolio" class="cover-nav-btn flex items-center justify-between px-4 py-3 rounded-xl bg-slate-100 text-slate-800 dark:bg-zinc-800 dark:text-zinc-100 border border-slate-200 dark:border-zinc-700 text-sm font-semibold hover:bg-slate-200/70 dark:hover:bg-zinc-700 transition">
+            <span class="flex items-center gap-2"><i data-lucide="images" class="w-4 h-4"></i><span>Portofolio Karya</span></span>
+            <i data-lucide="chevron-right" class="w-4 h-4 opacity-60"></i>
+          </button>
+          <button type="button" data-nav="tracker" class="cover-nav-btn flex items-center justify-between px-4 py-3 rounded-xl bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 border border-slate-200 dark:border-zinc-700 text-sm font-medium hover:bg-slate-50 dark:hover:bg-zinc-800 transition">
+            <span class="flex items-center gap-2"><i data-lucide="trello" class="w-4 h-4"></i><span>Progress Tracker</span></span>
+            <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
+          </button>
+          <button type="button" data-nav="order" class="cover-nav-btn flex items-center justify-between px-4 py-3 rounded-xl bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 border border-slate-200 dark:border-zinc-700 text-sm font-medium hover:bg-slate-50 dark:hover:bg-zinc-800 transition">
+            <span class="flex items-center gap-2"><i data-lucide="clipboard-list" class="w-4 h-4"></i><span>Order (Google Form)</span></span>
+            <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
+          </button>
+          <button type="button" data-nav="merch" class="cover-nav-btn flex items-center justify-between px-4 py-3 rounded-xl bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 border border-slate-200 dark:border-zinc-700 text-sm font-medium hover:bg-slate-50 dark:hover:bg-zinc-800 transition">
+            <span class="flex items-center gap-2"><i data-lucide="shopping-bag" class="w-4 h-4"></i><span>Event / CF Merch</span></span>
+            <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
+          </button>
+          <button type="button" data-nav="waitlist" class="cover-nav-btn flex items-center justify-between px-4 py-3 rounded-xl bg-white dark:bg-zinc-900 text-slate-700 dark:text-zinc-200 border border-slate-200 dark:border-zinc-700 text-sm font-medium hover:bg-slate-50 dark:hover:bg-zinc-800 transition">
+            <span class="flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4"></i><span>Waitlist Slot</span></span>
+            <i data-lucide="chevron-right" class="w-4 h-4 opacity-50"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMMISSION CATALOG -->
+    <section id="catalog" class="page-section hidden rounded-2xl bg-white/95 dark:bg-zinc-900/95 backdrop-blur-sm border border-slate-200/90 dark:border-zinc-800 p-6 shadow-sm space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-zinc-800 pb-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <i data-lucide="palette" class="w-5 h-5 text-slate-500 dark:text-zinc-400"></i>
+            <span>Katalog Commission</span>
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Harga sudah termasuk simple background &amp; soft shading.</p>
+        </div>
+        <div class="inline-flex rounded-lg bg-slate-100 dark:bg-zinc-800 p-1 text-xs font-medium self-start">
+          <button type="button" data-currency="IDR" class="currency-btn px-3 py-1 rounded-md bg-white dark:bg-zinc-700 text-slate-900 dark:text-white shadow-sm">IDR</button>
+          <button type="button" data-currency="USD" class="currency-btn px-3 py-1 rounded-md text-slate-500 dark:text-zinc-400">USD</button>
+        </div>
+      </div>
+
+      <div id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+
+      <div class="rounded-xl bg-slate-50 dark:bg-zinc-800/60 border border-slate-200/70 dark:border-zinc-700/60 p-4 text-xs text-slate-600 dark:text-zinc-300 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <span class="font-semibold text-slate-800 dark:text-white">Catatan Tambahan:</span>
+          Detail rumit / karakter tambahan (+75% per karakter) • Commercial use (2x harga).
+        </div>
+        <button id="openTosBtn" type="button" class="text-slate-900 dark:text-white font-semibold underline underline-offset-2 shrink-0 text-left">
+          Baca ToS Lengkap
+        </button>
+      </div>
+    </section>
+
+    <!-- PROGRESS TRACKER -->
+    <section id="tracker" class="page-section hidden rounded-2xl bg-white/95 dark:bg-zinc-900/95 backdrop-blur-sm border border-slate-200/90 dark:border-zinc-800 p-6 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-100 dark:border-zinc-800 pb-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <i data-lucide="trello" class="w-5 h-5 text-slate-500 dark:text-zinc-400"></i>
+            <span>Progress Tracker</span>
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Pantau status pengerjaan komisi setelah lolos kurasi.</p>
+        </div>
+        <div class="flex items-center gap-1.5 text-xs">
+          <button type="button" data-filter="all" class="tracker-filter px-2.5 py-1.5 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-zinc-900 font-medium">Semua</button>
+          <button type="button" data-filter="active" class="tracker-filter px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-300 font-medium">Proses</button>
+          <button type="button" data-filter="done" class="tracker-filter px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-300 font-medium">Selesai</button>
+        </div>
+      </div>
+
+      <div id="kanbanBoard" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3"></div>
+    </section>
+
+    <!-- ORDER GOOGLE FORM -->
+    <section id="order" class="page-section hidden rounded-2xl bg-white/95 dark:bg-zinc-900/95 backdrop-blur-sm border border-slate-200/90 dark:border-zinc-800 p-6 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="space-y-1">
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <i data-lucide="clipboard-list" class="w-5 h-5 text-slate-500 dark:text-zinc-400"></i>
+            <span>Order Commission (Google Form)</span>
+          </h2>
+          <p id="orderSectionSubtitle" class="text-xs text-slate-500 dark:text-zinc-400 leading-relaxed max-w-md"></p>
+        </div>
+        <button id="openOrderModalBtn" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-zinc-900 text-sm font-semibold hover:opacity-90 transition shrink-0 shadow-sm">
+          <span id="orderBtnLabel">Buka Google Form</span>
+          <i data-lucide="external-link" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2 text-xs">
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-zinc-800/50 border border-slate-200/60 dark:border-zinc-800">
+          <span class="font-semibold text-slate-800 dark:text-zinc-100 block mb-0.5">1. Isi Form</span>
+          <span class="text-slate-500 dark:text-zinc-400">Kirim referensi visual &amp; pilih tier di Google Form.</span>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-zinc-800/50 border border-slate-200/60 dark:border-zinc-800">
+          <span class="font-semibold text-slate-800 dark:text-zinc-100 block mb-0.5">2. Kurasi &amp; DP</span>
+          <span class="text-slate-500 dark:text-zinc-400">Order yang disetujui akan dikonfirmasi &amp; masuk ke Tracker.</span>
+        </div>
+        <div class="p-3 rounded-xl bg-slate-50 dark:bg-zinc-800/50 border border-slate-200/60 dark:border-zinc-800">
+          <span class="font-semibold text-slate-800 dark:text-zinc-100 block mb-0.5">3. Pantau &amp; Selesai</span>
+          <span class="text-slate-500 dark:text-zinc-400">Progres bisa dicek di Tracker, file HD dikirim via Drive/Email.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- PORTFOLIO -->
+    <section id="portfolio" class="page-section hidden rounded-2xl bg-white/95 dark:bg-zinc-900/95 backdrop-blur-sm border border-slate-200/90 dark:border-zinc-800 p-6 shadow-sm space-y-5">
+      <div class="border-b border-slate-100 dark:border-zinc-800 pb-4">
+        <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <i data-lucide="image" class="w-5 h-5 text-slate-500 dark:text-zinc-400"></i>
+          <span>Portofolio Karya</span>
+        </h2>
+        <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Klik gambar untuk melihat ukuran penuh.</p>
+      </div>
+      <div id="portfolioGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4"></div>
+    </section>
+
+    <!-- EVENT / CF MERCH CATALOG -->
+    <section id="merch" class="page-section hidden rounded-2xl bg-white/95 dark:bg-zinc-900/95 backdrop-blur-sm border border-slate-200/90 dark:border-zinc-800 p-6 shadow-sm space-y-5">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 dark:border-zinc-800 pb-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <i data-lucide="shopping-bag" class="w-5 h-5 text-slate-500 dark:text-zinc-400"></i>
+            <span>Katalog Merch Event (CF)</span>
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Daftar merchandise untuk event Comic Frontier &amp; PO online.</p>
+        </div>
+        <span id="merchBoothBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-indigo-50 text-indigo-700 border border-indigo-200 dark:bg-indigo-950/50 dark:text-indigo-300 dark:border-indigo-800/60 self-start">
+          Booth: TBA • Hall A
+        </span>
+      </div>
+      <div id="merchGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+    </section>
+
+    <!-- WAITLIST -->
+    <section id="waitlist" class="page-section hidden rounded-2xl bg-white/95 dark:bg-zinc-900/95 backdrop-blur-sm border border-slate-200/90 dark:border-zinc-800 p-6 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-zinc-800 pb-4">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <i data-lucide="clock" class="w-5 h-5 text-slate-500 dark:text-zinc-400"></i>
+            <span>Waitlist Slot Berikutnya</span>
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-zinc-400 mt-0.5">Slot penuh atau sedang tutup? Masuk ke daftar tunggu agar dihubungi duluan saat batch baru dibuka.</p>
+        </div>
+        <a id="waitlistFormLink" href="https://docs.google.com/forms/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-zinc-900 text-xs font-semibold hover:opacity-90 transition shrink-0">
+          <span>Gabung Waitlist</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+      <div id="waitlistList" class="space-y-2"></div>
+    </section>
+
+    <!-- SOCIAL MEDIA FOOTER -->
+    <footer class="rounded-2xl bg-white/95 dark:bg-zinc-900/95 backdrop-blur-sm border border-slate-200/90 dark:border-zinc-800 p-6 shadow-sm text-center space-y-4">
+      <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-zinc-500">Find Me On</p>
+      <div id="socialLinksContainer" class="flex flex-wrap items-center justify-center gap-2.5"></div>
+      <p id="footerCopyright" class="text-[11px] text-slate-400 dark:text-zinc-500 pt-2"></p>
+    </footer>
+
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="lightboxModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="relative max-w-2xl w-full bg-white dark:bg-zinc-900 rounded-2xl overflow-hidden border border-slate-200 dark:border-zinc-800 shadow-2xl">
+      <button id="closeLightboxBtn" type="button" class="absolute top-3 right-3 z-10 p-2 rounded-full bg-black/60 text-white hover:bg-black/80 transition" aria-label="Tutup">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+      <img id="lightboxImg" src="" alt="Preview Artwork" class="w-full max-h-[75vh] object-contain bg-slate-100 dark:bg-zinc-950" />
+      <div class="p-4 text-xs">
+        <p id="lightboxTitle" class="font-semibold text-slate-900 dark:text-white"></p>
+        <p id="lightboxMeta" class="text-slate-500 dark:text-zinc-400 mt-0.5"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Order Modal -->
+  <div id="orderModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base text-slate-900 dark:text-white">Lanjut ke Google Form</h3>
+        <button id="closeOrderModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <p id="orderModalDesc" class="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed"></p>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button id="cancelOrderBtn" type="button" class="px-4 py-2 rounded-xl text-xs font-medium border border-slate-200 dark:border-zinc-700 hover:bg-slate-50 dark:hover:bg-zinc-800">Tutup</button>
+        <a id="goToFormLink" href="https://docs.google.com/forms/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-zinc-900 text-xs font-semibold hover:opacity-90">
+          <span>Buka Form Sekarang</span>
+          <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ToS Modal -->
+  <div id="tosModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="max-w-md w-full bg-white dark:bg-zinc-900 rounded-2xl border border-slate-200 dark:border-zinc-800 p-6 shadow-xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-base text-slate-900 dark:text-white">Terms of Service (ToS)</h3>
+        <button id="closeTosModalBtn" type="button" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-zinc-800">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <ul class="text-xs text-slate-600 dark:text-zinc-300 space-y-2 list-disc pl-4 leading-relaxed">
+        <li><strong>Do's:</strong> Original Character (OC), Fanart Anime/Game, Couple, Soft Pastel / Moody theme.</li>
+        <li><strong>Don'ts:</strong> Mecha berat, NSFW, Gore ekstrem, atau meniru style artis lain secara persis.</li>
+        <li><strong>Pembayaran:</strong> QRIS / Bank Transfer (IDR) atau PayPal / Ko-fi (USD). DP minimal 50% setelah sketch disetujui.</li>
+        <li><strong>Revisi:</strong> Maksimal 3x revisi minor di tahap sketch. Perubahan besar setelah lineart dikenakan biaya tambahan.</li>
+        <li><strong>Hak Cipta:</strong> Untuk penggunaan pribadi (non-komersial). Karya dapat dipajang di portofolio dengan watermark.</li>
+      </ul>
+      <div class="flex justify-end">
+        <button id="confirmTosBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-zinc-900 text-xs font-semibold">Mengerti</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // KONFIGURASI WEBSITE (CUKUP EDIT BAGIAN INI DI VS CODE / GITHUB)
+    // =========================================================================
+    const SITE_CONFIG = {
+      penName: 'Your Pen Name',
+      handle: '@YourPenName',
+      tagline: 'Digital Illustrator • Anime & OC Art • Event Merch',
+      bio: 'Selamat datang! Pilih menu di bawah untuk melihat katalog commission, progres antrean, portofolio, katalog merch event (CF), atau daftar waitlist.',
+      avatarUrl: 'images/avatar.jpg',     // Taruh foto profil di folder images/
+      wallpaperUrl: '',                   // Isi misal 'images/wallpaper.jpg' jika pakai wallpaper
+      isCommissionOpen: true,             // Ubah ke false jika commission sedang TUTUP
+      openStatusText: 'Commissions OPEN • 2/5 Slots Available',
+      closedStatusText: 'Commissions CLOSED • Waitlist Open',
+      googleFormUrl: 'https://docs.google.com/forms/',
+      waitlistFormUrl: 'https://docs.google.com/forms/',
+      merchBoothInfo: 'Booth: TBA • Hall A',
+      copyrightYear: '2026',
+    };
+
+    const CATALOG_TIERS = [
+      { id: 'bust', name: 'Bust Up', idr: 'Rp 85.000', usd: '$12', eta: '3–5 Hari', desc: 'Kepala hingga dada, full color + simple gradient/solid background.' },
+      { id: 'half', name: 'Half Body', idr: 'Rp 140.000', usd: '$20', eta: '5–7 Hari', desc: 'Kepala hingga pinggang, detail pakaian & pencahayaan penuh.' },
+      { id: 'full', name: 'Full Body', idr: 'Rp 210.000', usd: '$30', eta: '7–12 Hari', desc: 'Seluruh badan dengan pose dinamis, cocok untuk character sheet.' },
+      { id: 'chibi', name: 'Chibi Cute', idr: 'Rp 65.000', usd: '$9', eta: '2–4 Hari', desc: 'Gaya chibi menggemaskan, cocok untuk stiker atau foto profil.' },
+    ];
+
+    const TRACKER_ITEMS = [
+      { id: 'c1', client: '@kuro_hime', tier: 'Half Body', status: 'queue', progress: 10 },
+      { id: 'c2', client: '@renji.art', tier: 'Bust Up', status: 'sketch', progress: 35 },
+      { id: 'c3', client: '@mika_chan', tier: 'Full Body', status: 'coloring', progress: 75 },
+      { id: 'c4', client: '@sora_v', tier: 'Chibi Cute', status: 'done', progress: 100 },
+    ];
+
+    const PORTFOLIO_ITEMS = [
+      { id: 'p1', title: 'Bust-Up Sample — Cool Tone OC', category: 'Bust Up', src: 'images/porto-1.jpg' },
+      { id: 'p2', title: 'Half-Body Sample — Night Sky', category: 'Half Body', src: 'images/porto-2.jpg' },
+    ];
+
+    const MERCH_ITEMS = [
+      { id: 'm1', name: 'Acrylic Keychain 6cm (Double-Sided)', price: 'Rp 35.000', stock: 'Ready CF', desc: 'Gantungan kunci akrilik bening 3mm dengan clasp bintang.' },
+      { id: 'm2', name: 'Art Print A5 (310gsm Matte)', price: 'Rp 25.000', stock: 'Ready CF', desc: 'Cetak ilustrasi full color di kertas tebal bertekstur doff.' },
+      { id: 'm3', name: 'Die-Cut Sticker Pack (5 pcs)', price: 'Rp 20.000', stock: 'Limited', desc: 'Stiker vinyl tahan air dan anti gores (laminasi doff).' },
+      { id: 'm4', name: 'Acrylic Standee 12cm', price: 'Rp 85.000', stock: 'Pre-Order', desc: 'Standee karakter lengkap dengan base custom.' },
+    ];
+
+    const WAITLIST_ITEMS = [
+      { pos: '#1', name: '@luna_stars', tier: 'Half Body', note: 'Batch Januari' },
+      { pos: '#2', name: '@kael_09', tier: 'Bust Up', note: 'Batch Januari' },
+    ];
+
+    const SOCIAL_LINKS = [
+      { label: 'X / Twitter', icon: 'twitter', url: 'https://x.com' },
+      { label: 'Instagram', icon: 'instagram', url: 'https://instagram.com' },
+      { label: 'Discord', icon: 'message-circle', url: 'https://discord.com' },
+      { label: 'Trakteer / Ko-fi', icon: 'coffee', url: 'https://trakteer.id' },
+      { label: 'Email', icon: 'mail', url: 'mailto:hello@example.com' },
+    ];
+
+    // =========================================================================
+    // LOGIKA WEBSITE (TIDAK PERLU DIUBAH)
+    // =========================================================================
+    let currentCurrency = 'IDR';
+    let currentFilter = 'all';
+
+    function applySiteConfig() {
+      document.title = `${SITE_CONFIG.handle} — Commission, Merch & Portfolio`;
+      document.getElementById('headerHandle').textContent = SITE_CONFIG.handle;
+      document.getElementById('profileDisplayName').textContent = SITE_CONFIG.penName;
+      document.getElementById('profileTagline').textContent = SITE_CONFIG.tagline;
+      document.getElementById('profileBio').textContent = SITE_CONFIG.bio;
+      document.getElementById('profileAvatarImg').src = SITE_CONFIG.avatarUrl;
+      document.getElementById('merchBoothBadge').textContent = SITE_CONFIG.merchBoothInfo;
+      document.getElementById('waitlistFormLink').href = SITE_CONFIG.waitlistFormUrl;
+      document.getElementById('footerCopyright').textContent = `© ${SITE_CONFIG.copyrightYear} ${SITE_CONFIG.handle} • Hosted on GitHub Pages`;
+
+      if (SITE_CONFIG.wallpaperUrl) {
+        const layer = document.getElementById('wallpaperLayer');
+        layer.style.backgroundImage = `url('${SITE_CONFIG.wallpaperUrl}')`;
+        layer.classList.remove('hidden');
+        document.getElementById('wallpaperOverlay').classList.remove('hidden');
+      }
+
+      const badge = document.getElementById('statusBadge');
+      const badgeDot = document.getElementById('statusBadgeDot');
+      const badgeText = document.getElementById('statusBadgeText');
+      const headerDot = document.getElementById('headerStatusDot');
+      const orderSub = document.getElementById('orderSectionSubtitle');
+      const orderBtnLabel = document.getElementById('orderBtnLabel');
+
+      if (SITE_CONFIG.isCommissionOpen) {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-50 text-emerald-700 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-800/60 mb-3';
+        badgeDot.className = 'w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse';
+        badgeText.textContent = SITE_CONFIG.openStatusText;
+        headerDot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        orderSub.textContent = 'Sudah siap pesan? Klik tombol di samping untuk mengisi detail karakter, referensi, dan kontakmu lewat Google Form resmi.';
+        orderBtnLabel.textContent = 'Buka Google Form';
+      } else {
+        badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-800/60 mb-3';
+        badgeDot.className = 'w-1.5 h-1.5 rounded-full bg-rose-500';
+        badgeText.textContent = SITE_CONFIG.closedStatusText;
+        headerDot.className = 'w-2 h-2 rounded-full bg-rose-500';
+        orderSub.textContent = 'Slot komisi sedang tutup sementara. Kamu tetap bisa mendaftar di halaman Waitlist untuk batch berikutnya!';
+        orderBtnLabel.textContent = 'Lihat Waitlist / Form';
+      }
+    }
+
+    function switchView(target) {
+      const sections = document.querySelectorAll('.page-section');
+      const backBar = document.getElementById('subpageBackBar');
+      if (target === 'all') {
+        sections.forEach((s) => s.classList.remove('hidden'));
+        backBar.classList.remove('hidden');
+      } else {
+        sections.forEach((s) => (s.id === target ? s.classList.remove('hidden') : s.classList.add('hidden')));
+        backBar.classList.toggle('hidden', target === 'cover');
+      }
+      document.querySelectorAll('.top-nav-btn').forEach((btn) => {
+        const isActive = btn.getAttribute('data-nav') === target;
+        btn.className = isActive
+          ? 'top-nav-btn px-2.5 py-1.5 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-zinc-900 transition'
+          : 'top-nav-btn px-2.5 py-1.5 rounded-lg hover:bg-slate-200/60 dark:hover:bg-zinc-800 transition';
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('[data-nav]').forEach((btn) => btn.addEventListener('click', () => switchView(btn.getAttribute('data-nav'))));
+    document.getElementById('backToCoverBtn').addEventListener('click', () => switchView('cover'));
+    document.getElementById('backToCoverBrand').addEventListener('click', () => switchView('cover'));
+    document.getElementById('showAllSectionsBtn').addEventListener('click', () => switchView('all'));
+
+    const themeToggle = document.getElementById('themeToggle');
+    try {
+      if (localStorage.getItem('comm_theme') === 'dark') document.documentElement.classList.add('dark');
+    } catch (e) {}
+    themeToggle.addEventListener('click', () => {
+      document.documentElement.classList.toggle('dark');
+      try {
+        localStorage.setItem('comm_theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+      } catch (e) {}
+    });
+
+    function renderCatalog() {
+      const grid = document.getElementById('catalogGrid');
+      grid.innerHTML = CATALOG_TIERS.map((tier) => {
+        const price = currentCurrency === 'IDR' ? tier.idr : tier.usd;
+        return `
+          <div class="rounded-xl border border-slate-200 dark:border-zinc-800 p-4 flex flex-col justify-between bg-slate-50/50 dark:bg-zinc-950/40 hover:border-slate-300 dark:hover:border-zinc-700 transition">
+            <div>
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="font-bold text-sm text-slate-900 dark:text-white">${tier.name}</h3>
+                <span class="text-sm font-bold text-slate-900 dark:text-white bg-slate-200/70 dark:bg-zinc-800 px-2.5 py-0.5 rounded-lg">${price}</span>
+              </div>
+              <p class="text-[11px] text-slate-400 dark:text-zinc-500 mt-0.5">Estimasi: ${tier.eta}</p>
+              <p class="text-xs text-slate-600 dark:text-zinc-300 mt-2.5 leading-relaxed">${tier.desc}</p>
+            </div>
+            <button type="button" data-order-tier="${tier.name}" class="order-tier-btn mt-4 w-full py-2 rounded-lg bg-white dark:bg-zinc-800 border border-slate-200 dark:border-zinc-700 text-xs font-semibold text-slate-800 dark:text-zinc-100 hover:bg-slate-900 hover:text-white dark:hover:bg-white dark:hover:text-zinc-900 transition">
+              Pesan ${tier.name}
+            </button>
+          </div>
+        `;
+      }).join('');
+      document.querySelectorAll('.order-tier-btn').forEach((btn) => {
+        btn.addEventListener('click', () => openOrderModal(btn.getAttribute('data-order-tier')));
+      });
+    }
+
+    document.querySelectorAll('.currency-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentCurrency = btn.getAttribute('data-currency');
+        document.querySelectorAll('.currency-btn').forEach((b) => {
+          const active = b.getAttribute('data-currency') === currentCurrency;
+          b.className = active
+            ? 'currency-btn px-3 py-1 rounded-md bg-white dark:bg-zinc-700 text-slate-900 dark:text-white shadow-sm'
+            : 'currency-btn px-3 py-1 rounded-md text-slate-500 dark:text-zinc-400';
+        });
+        renderCatalog();
+      });
+    });
+
+    function renderTracker() {
+      const columns = [
+        { key: 'queue', label: 'Queue', dot: 'bg-slate-400' },
+        { key: 'sketch', label: 'Sketch', dot: 'bg-amber-400' },
+        { key: 'coloring', label: 'Coloring', dot: 'bg-sky-500' },
+        { key: 'done', label: 'Done', dot: 'bg-emerald-500' },
+      ];
+      const visible = columns.filter((c) => (currentFilter === 'active' ? c.key !== 'done' : currentFilter === 'done' ? c.key === 'done' : true));
+      const board = document.getElementById('kanbanBoard');
+      board.className = visible.length === 1 ? 'grid grid-cols-1 gap-3' : visible.length === 3 ? 'grid grid-cols-1 sm:grid-cols-3 gap-3' : 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3';
+      board.innerHTML = visible.map((col) => {
+        const items = TRACKER_ITEMS.filter((i) => i.status === col.key);
+        const cards = items.length
+          ? items.map((item) => `
+              <div class="p-3 rounded-lg bg-white dark:bg-zinc-900 border border-slate-200/80 dark:border-zinc-800 shadow-xs space-y-2">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-xs font-semibold text-slate-800 dark:text-zinc-100 truncate">${item.client}</span>
+                  <span class="text-[10px] font-medium px-1.5 py-0.5 rounded bg-slate-100 dark:bg-zinc-800 text-slate-600 dark:text-zinc-300">${item.tier}</span>
+                </div>
+                <div class="w-full bg-slate-100 dark:bg-zinc-800 h-1.5 rounded-full overflow-hidden">
+                  <div class="h-full ${col.dot} rounded-full" style="width: ${item.progress}%"></div>
+                </div>
+              </div>
+            `).join('')
+          : `<p class="text-[11px] text-slate-400 dark:text-zinc-500 text-center py-3">Kosong</p>`;
+        return `
+          <div class="rounded-xl bg-slate-50 dark:bg-zinc-950/60 border border-slate-200/70 dark:border-zinc-800 p-3 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5"><span class="w-2 h-2 rounded-full ${col.dot}"></span><span class="text-xs font-bold text-slate-700 dark:text-zinc-200">${col.label}</span></div>
+              <span class="text-[10px] font-semibold text-slate-400 dark:text-zinc-500">${items.length}</span>
+            </div>
+            <div class="space-y-2">${cards}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    document.querySelectorAll('.tracker-filter').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        currentFilter = btn.getAttribute('data-filter');
+        document.querySelectorAll('.tracker-filter').forEach((b) => {
+          const active = b.getAttribute('data-filter') === currentFilter;
+          b.className = active
+            ? 'tracker-filter px-2.5 py-1.5 rounded-lg bg-slate-900 text-white dark:bg-white dark:text-zinc-900 font-medium'
+            : 'tracker-filter px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-600 dark:bg-zinc-800 dark:text-zinc-300 font-medium';
+        });
+        renderTracker();
+      });
+    });
+
+    function renderPortfolio() {
+      const grid = document.getElementById('portfolioGrid');
+      grid.innerHTML = PORTFOLIO_ITEMS.map((item) => `
+        <button type="button" data-portfolio-id="${item.id}" class="portfolio-card group text-left rounded-xl overflow-hidden border border-slate-200 dark:border-zinc-800 bg-slate-50 dark:bg-zinc-950/40 hover:border-slate-300 dark:hover:border-zinc-600 transition">
+          <div class="aspect-[4/3] w-full overflow-hidden bg-slate-200 dark:bg-zinc-800">
+            <img src="${item.src}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-[1.03] transition duration-300" />
+          </div>
+          <div class="p-3 flex items-center justify-between gap-2">
+            <div>
+              <p class="text-xs font-semibold text-slate-800 dark:text-zinc-100 truncate">${item.title}</p>
+              <p class="text-[11px] text-slate-500 dark:text-zinc-400">${item.category}</p>
+            </div>
+            <i data-lucide="maximize-2" class="w-3.5 h-3.5 text-slate-400 group-hover:text-slate-700 dark:group-hover:text-white shrink-0"></i>
+          </div>
+        </button>
+      `).join('');
+      document.querySelectorAll('.portfolio-card').forEach((card) => {
+        card.addEventListener('click', () => {
+          const found = PORTFOLIO_ITEMS.find((p) => p.id === card.getAttribute('data-portfolio-id'));
+          if (found) openLightbox(found);
+        });
+      });
+    }
+
+    function renderMerch() {
+      document.getElementById('merchGrid').innerHTML = MERCH_ITEMS.map((m) => `
+        <div class="rounded-xl border border-slate-200 dark:border-zinc-800 p-4 bg-slate-50/50 dark:bg-zinc-950/40 space-y-2">
+          <div class="flex items-start justify-between gap-2">
+            <h3 class="font-bold text-sm text-slate-900 dark:text-white">${m.name}</h3>
+            <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-200/80 dark:bg-zinc-800 text-slate-700 dark:text-zinc-300 shrink-0">${m.stock}</span>
+          </div>
+          <p class="text-xs text-slate-600 dark:text-zinc-300 leading-relaxed">${m.desc}</p>
+          <p class="text-sm font-bold text-slate-900 dark:text-white pt-1">${m.price}</p>
+        </div>
+      `).join('');
+    }
+
+    function renderWaitlist() {
+      document.getElementById('waitlistList').innerHTML = WAITLIST_ITEMS.map((w) => `
+        <div class="flex items-center justify-between p-3 rounded-xl bg-slate-50 dark:bg-zinc-950/50 border border-slate-200/70 dark:border-zinc-800 text-xs">
+          <div class="flex items-center gap-2.5"><span class="font-bold text-slate-400 dark:text-zinc-500">${w.pos}</span><span class="font-semibold text-slate-800 dark:text-zinc-100">${w.name}</span></div>
+          <div class="flex items-center gap-2"><span class="px-2 py-0.5 rounded bg-slate-200/70 dark:bg-zinc-800 text-[11px] font-medium">${w.tier}</span><span class="text-[11px] text-slate-400 dark:text-zinc-500">${w.note}</span></div>
+        </div>
+      `).join('');
+    }
+
+    function renderSocials() {
+      document.getElementById('socialLinksContainer').innerHTML = SOCIAL_LINKS.map((s) => `
+        <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-zinc-800 border border-slate-200/80 dark:border-zinc-700 text-xs font-medium hover:bg-slate-100 dark:hover:bg-zinc-700 transition">
+          <i data-lucide="${s.icon}" class="w-3.5 h-3.5"></i>
+          <span>${s.label}</span>
+        </a>
+      `).join('');
+    }
+
+    const lightboxModal = document.getElementById('lightboxModal');
+    function openLightbox(item) {
+      document.getElementById('lightboxImg').src = item.src;
+      document.getElementById('lightboxTitle').textContent = item.title;
+      document.getElementById('lightboxMeta').textContent = item.category;
+      lightboxModal.classList.remove('hidden');
+    }
+    document.getElementById('closeLightboxBtn').addEventListener('click', () => lightboxModal.classList.add('hidden'));
+    lightboxModal.addEventListener('click', (e) => { if (e.target === lightboxModal) lightboxModal.classList.add('hidden'); });
+
+    const orderModal = document.getElementById('orderModal');
+    function openOrderModal(tierName) {
+      const desc = document.getElementById('orderModalDesc');
+      if (!SITE_CONFIG.isCommissionOpen) {
+        desc.innerHTML = 'Slot commission sedang <strong>CLOSED</strong>. Kamu bisa masuk ke formulir Waitlist untuk antrean batch berikutnya!';
+        document.getElementById('goToFormLink').href = SITE_CONFIG.waitlistFormUrl;
+      } else if (tierName) {
+        desc.innerHTML = `Kamu memilih paket <strong>${tierName}</strong>. Klik tombol di bawah untuk mengisi detail karakter dan referensi di Google Form resmi.`;
+        document.getElementById('goToFormLink').href = SITE_CONFIG.googleFormUrl;
+      } else {
+        desc.textContent = 'Kamu akan diarahkan ke formulir Google Form resmi untuk mengisi detail pesanan. Pastikan sudah membaca ToS dan menyiapkan referensi karaktermu ya!';
+        document.getElementById('goToFormLink').href = SITE_CONFIG.googleFormUrl;
+      }
+      orderModal.classList.remove('hidden');
+    }
+    document.getElementById('openOrderModalBtn').addEventListener('click', () => openOrderModal(null));
+    document.getElementById('closeOrderModalBtn').addEventListener('click', () => orderModal.classList.add('hidden'));
+    document.getElementById('cancelOrderBtn').addEventListener('click', () => orderModal.classList.add('hidden'));
+    orderModal.addEventListener('click', (e) => { if (e.target === orderModal) orderModal.classList.add('hidden'); });
+
+    const tosModal = document.getElementById('tosModal');
+    document.getElementById('openTosBtn').addEventListener('click', () => tosModal.classList.remove('hidden'));
+    document.getElementById('closeTosModalBtn').addEventListener('click', () => tosModal.classList.add('hidden'));
+    document.getElementById('confirmTosBtn').addEventListener('click', () => tosModal.classList.add('hidden'));
+    tosModal.addEventListener('click', (e) => { if (e.target === tosModal) tosModal.classList.add('hidden'); });
+
+    applySiteConfig();
+    renderCatalog();
+    renderTracker();
+    renderPortfolio();
+    renderMerch();
+    renderWaitlist();
+    renderSocials();
+    switchView('cover');
+    if (window.lucide) lucide.createIcons();
+  </script>
+</body>
+</html>
